@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masterclass Além do Consultório — 10/12 às 20h | IDM PSI</title>
+  <meta name="description" content="Masterclass gratuita e ao vivo: os 5 pilares do sucesso do terapeuta empreendedor. Quinta-feira, 10 de dezembro, às 20h, no Google Meet." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.idmpsifranquia.com.br/masterclass" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Masterclass Além do Consultório — 10/12 às 20h" />
+  <meta property="og:description" content="Mais do que atender, é hora de empreender. Descubra os 5 pilares do sucesso do terapeuta empreendedor. Gratuito e ao vivo." />
+  <meta property="og:url" content="https://www.idmpsifranquia.com.br/masterclass" />
+  <meta property="og:site_name" content="IDM PSI" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:image" content="https://www.idmpsifranquia.com.br/assets/sala-terapeutica.jpg" />
+  <meta property="og:image:alt" content="Sala de atendimento terapêutico do IDM PSI" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/png" href="/franquia-favicon.png" />
+  <link rel="apple-touch-icon" href="/franquia-favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Mesmos tokens da página principal (index.html) -- a masterclass é a
+       versão enxuta da captura, não uma identidade nova. */
+    :root {
+      --navy: #00091C; --navy-2: #04122C;
+      --orange: #FAB338; --white: #FAFAFA; --gray: #AFB6C2;
+      --muted: rgba(250,250,250,.56); --faint: rgba(250,250,250,.34);
+      --line: rgba(255,255,255,.10); --line-2: rgba(255,255,255,.06);
+      --grad-hero: linear-gradient(160deg, #00091C 0%, #0A1F45 100%);
+      --grad-cta: linear-gradient(135deg, #FAB338 0%, #F6BB55 100%);
+      --wa: #25D366;
+      --r: 6px; --r-lg: 14px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body { font-family: 'Inter', sans-serif; background: var(--navy); color: var(--white); line-height: 1.6; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; line-height: 1.1; font-weight: 500; letter-spacing: -.01em; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 40px; }
+    .section { padding: 96px 0; }
+
+    .eyebrow { font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+      color: var(--orange); display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+    .eyebrow::before { content: ''; width: 26px; height: 1px; background: var(--orange); }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 15px 30px;
+      font-family: 'Inter', sans-serif; font-size: .9rem; font-weight: 600; border-radius: var(--r);
+      cursor: pointer; border: none; transition: all .2s ease; white-space: nowrap; }
+    .btn-primary { background: var(--grad-cta); color: var(--navy); }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(250,179,56,.25); }
+    .btn:disabled { opacity: .55; cursor: not-allowed; }
+    .btn-wa { background: var(--wa); color: #fff; }
+    .btn-wa:hover { filter: brightness(1.05); }
+    .arr { transition: transform .2s; }
+    .btn:hover .arr { transform: translateX(3px); }
+
+    /* NAV -- só marca e CTA: página de captura não tem para onde "navegar". */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(0,9,28,.84);
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--line-2); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; max-width: 1140px; margin: 0 auto; padding: 0 40px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { width: 32px; height: 32px; }
+    .brand-rule { width: 1px; height: 20px; background: var(--line); }
+    .brand-txt { display: flex; align-items: baseline; gap: 7px; font-family: 'Fraunces', serif; font-size: 1.25rem; }
+    .brand-txt b { font-weight: 600; }
+    .brand-txt i { color: var(--orange); }
+    .nav-cta { padding: 11px 20px; font-size: .82rem; }
+
+    /* HERO */
+    #hero { background: var(--grad-hero); position: relative; overflow: hidden; }
+    #hero::before { content: ''; position: absolute; top: -20%; right: -10%; width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(250,179,56,.10) 0%, transparent 62%); pointer-events: none; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 420px; min-height: 100vh; padding-top: 68px; position: relative; }
+    .hero-left { display: flex; flex-direction: column; justify-content: center; padding: 80px 64px 80px 0; }
+    .hero-left h1 { font-size: clamp(2.7rem, 5vw, 4.3rem); margin-bottom: 14px; }
+    .hero-left h1 em { font-style: italic; color: var(--orange); }
+    .tagline { font-family: 'Fraunces', serif; font-size: clamp(1.2rem, 2vw, 1.5rem); font-style: italic; color: var(--white); margin-bottom: 26px; }
+    .lead { font-size: 1.05rem; color: var(--gray); line-height: 1.75; margin-bottom: 34px; max-width: 520px; }
+    .lead strong { color: var(--white); font-weight: 600; }
+
+    .event-facts { display: grid; grid-template-columns: repeat(3, auto); gap: 0; justify-content: start;
+      border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; width: fit-content; max-width: 100%; }
+    .fact { padding: 16px 22px; border-right: 1px solid var(--line); }
+    .fact:last-child { border-right: none; }
+    .fact span { display: block; font-size: .66rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); margin-bottom: 4px; }
+    .fact strong { font-family: 'Fraunces', serif; font-size: 1.15rem; font-weight: 500; white-space: nowrap; }
+    .countdown { margin-top: 18px; font-size: .82rem; color: var(--orange); font-weight: 600; min-height: 1.3em; }
+
+    .hero-right { display: flex; align-items: center; justify-content: center; padding: 80px 0 80px 56px; border-left: 1px solid var(--line-2); }
+
+    /* FORM -- mesmo componente da captura principal */
+    .form-card { width: 100%; max-width: 400px; background: var(--navy-2); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 36px 32px; }
+    .form-card h3 { font-size: 1.5rem; margin-bottom: 8px; }
+    .fc-sub { font-size: .85rem; color: var(--muted); line-height: 1.6; margin-bottom: 26px; }
+    .field { margin-bottom: 15px; }
+    .field label { display: block; font-size: .7rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; margin-bottom: 7px; }
+    .field input { width: 100%; padding: 13px 15px; border: 1px solid var(--line); border-radius: var(--r);
+      background: rgba(255,255,255,.03); color: var(--white); font-family: 'Inter', sans-serif; font-size: 1rem;
+      transition: border-color .2s, background .2s; outline: none; }
+    .field input::placeholder { color: rgba(255,255,255,.25); }
+    .field input:focus { border-color: var(--orange); background: rgba(255,255,255,.05); }
+    .form-consent { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0; color: var(--muted); font-size: .76rem; line-height: 1.5; cursor: pointer; }
+    .form-consent input { margin-top: 3px; flex: none; accent-color: var(--orange); width: 15px; height: 15px; }
+    .form-consent a { color: var(--orange); }
+    .form-error { color: #ff9a9a; font-size: .82rem; line-height: 1.5; margin: 10px 0; }
+    .form-error:empty { display: none; }
+    .form-btn { width: 100%; padding: 16px; font-size: .95rem; }
+    .form-legal { margin-top: 13px; font-size: .74rem; color: var(--faint); text-align: center; line-height: 1.5; }
+    .form-honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+    /* Estado de sucesso: confirma e já leva pro grupo, sem página de obrigado. */
+    .sucesso { text-align: center; padding: 8px 0; }
+    .sucesso-icone { width: 56px; height: 56px; margin: 0 auto 18px; border-radius: 50%; background: rgba(37,211,102,.14);
+      display: flex; align-items: center; justify-content: center; }
+    .sucesso-icone svg { width: 28px; height: 28px; stroke: var(--wa); }
+    .sucesso h3 { font-size: 1.5rem; margin-bottom: 8px; }
+    .sucesso p { font-size: .88rem; color: var(--muted); line-height: 1.6; margin-bottom: 22px; }
+    .sucesso .btn { width: 100%; padding: 16px; }
+    .sucesso small { display: block; margin-top: 12px; font-size: .74rem; color: var(--faint); }
+    .spinner { display: inline-block; width: 12px; height: 12px; border: 2px solid var(--faint); border-top-color: var(--wa);
+      border-radius: 50%; animation: gira .8s linear infinite; vertical-align: -1px; margin-right: 6px; }
+    @keyframes gira { to { transform: rotate(360deg); } }
+
+    /* CONTEÚDO */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
+    .h2 { font-size: clamp(2rem, 3.4vw, 2.8rem); margin-bottom: 22px; }
+    .h2 em { font-style: italic; color: var(--orange); }
+    .texto { font-size: 1rem; color: var(--gray); line-height: 1.8; margin-bottom: 16px; }
+    .pilares { margin-top: 30px; padding: 26px 28px; border-radius: var(--r-lg); border: 1px solid rgba(250,179,56,.28);
+      background: rgba(250,179,56,.06); }
+    .pilares-n { font-family: 'Fraunces', serif; font-size: 3rem; line-height: 1; color: var(--orange); }
+    .pilares h3 { font-size: 1.3rem; margin: 6px 0 4px; }
+    .pilares p { font-size: .85rem; color: var(--muted); }
+
+    .itens { display: flex; flex-direction: column; }
+    .item { display: flex; gap: 20px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+    .item:first-child { padding-top: 0; }
+    .item-n { font-family: 'Fraunces', serif; font-size: 1.2rem; color: var(--orange); flex: none; width: 28px; }
+    .item h4 { font-size: .98rem; font-weight: 600; margin-bottom: 5px; }
+    .item p { font-size: .88rem; color: var(--muted); line-height: 1.65; }
+
+    .novidade { margin-top: 26px; display: flex; gap: 16px; align-items: center; padding: 22px 24px;
+      border-radius: var(--r-lg); background: linear-gradient(135deg, rgba(250,179,56,.14), rgba(250,179,56,.03)); }
+    .novidade-badge { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--grad-cta);
+      display: flex; align-items: center; justify-content: center; color: var(--navy); font-weight: 700; font-size: 1.2rem; }
+    .novidade h4 { font-family: 'Fraunces', serif; font-size: 1.15rem; font-weight: 500; }
+    .novidade p { font-size: .84rem; color: var(--muted); }
+
+    /* COMO FUNCIONA */
+    #como { background: var(--navy-2); border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); }
+    .passos { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; margin-top: 44px; }
+    .passo { padding: 32px 28px; border-right: 1px solid var(--line); }
+    .passo:last-child { border-right: none; }
+    .passo-n { font-family: 'Fraunces', serif; font-size: 2.2rem; color: rgba(255,255,255,.16); line-height: 1; margin-bottom: 18px; }
+    .passo h4 { font-size: .95rem; font-weight: 600; margin-bottom: 6px; }
+    .passo p { font-size: .84rem; color: var(--muted); line-height: 1.6; }
+
+    /* CTA FINAL */
+    .final { text-align: center; }
+    .final h2 { font-size: clamp(2rem, 3.6vw, 3rem); margin-bottom: 14px; }
+    .final h2 em { font-style: italic; color: var(--orange); }
+    .final p { color: var(--gray); margin-bottom: 30px; }
+
+    footer { padding: 40px 0; border-top: 1px solid var(--line-2); }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; font-size: .76rem; color: var(--faint); }
+    .footer-inner a:hover { color: var(--gray); }
+
+    @media (max-width: 980px) {
+      .hero-grid { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left { padding: 56px 0 36px; }
+      .hero-right { border-left: none; border-top: 1px solid var(--line-2); padding: 40px 0 56px; }
+      .two-col { grid-template-columns: 1fr; gap: 44px; }
+      .passos { grid-template-columns: 1fr; }
+      .passo { border-right: none; border-bottom: 1px solid var(--line); }
+      .passo:last-child { border-bottom: none; }
+    }
+    @media (max-width: 600px) {
+      .container, .nav-inner { padding: 0 16px; }
+      .section { padding: 64px 0; }
+      .hero-left { padding: 40px 0 28px; }
+      .event-facts { grid-template-columns: 1fr 1fr; width: 100%; }
+      .fact { border-bottom: 1px solid var(--line); padding: 14px 16px; }
+      .fact strong { white-space: normal; font-size: 1.05rem; }
+      .fact:nth-child(2) { border-right: none; }
+      .fact:last-child { grid-column: 1 / -1; border-bottom: none; }
+      .form-card { padding: 28px 20px; }
+      .brand-rule, .brand img { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .spinner { animation: none; } }
+  </style>
+
+  <!-- Meta Pixel (mesmo dataset da captura principal) -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1871126480567200');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1871126480567200&ev=PageView&noscript=1" alt="" /></noscript>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#hero" class="brand" aria-label="IDM PSI">
+      <img src="assets/idm-logo.png" alt="" />
+      <div class="brand-rule"></div>
+      <div class="brand-txt"><b>IDM</b><i>PSI</i></div>
+    </a>
+    <a href="#inscricao" class="btn btn-primary nav-cta">Garantir minha vaga</a>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-left">
+        <div class="eyebrow">Masterclass gratuita · ao vivo</div>
+        <h1>Além do <em>Consultório</em></h1>
+        <p class="tagline">Mais do que atender, é hora de empreender.</p>
+        <p class="lead">Você está estudando e se preparando para atuar na <strong>saúde mental e emocional</strong>. Mas já parou para pensar no <strong>que vem depois da formação?</strong></p>
+        <div class="event-facts">
+          <div class="fact"><span>Quando</span><strong>Qui, 10 de dezembro</strong></div>
+          <div class="fact"><span>Horário</span><strong>20h (Brasília)</strong></div>
+          <div class="fact"><span>Onde</span><strong>Ao vivo no Google Meet</strong></div>
+        </div>
+        <p class="countdown" id="contagem" aria-live="polite"></p>
+      </div>
+
+      <div class="hero-right" id="inscricao">
+        <div class="form-card" id="cartao-inscricao">
+          <h3>Garanta sua vaga</h3>
+          <p class="fc-sub">Inscreva-se e entre no <strong style="color:var(--white)">Grupo VIP do WhatsApp</strong>. É por lá que enviamos o link da sala e as orientações da masterclass.</p>
+          <form id="masterclass-form" novalidate>
+            <div class="field">
+              <label for="mc-nome">Nome</label>
+              <input id="mc-nome" name="nome" type="text" autocomplete="name" placeholder="Seu nome" required />
+            </div>
+            <div class="field">
+              <label for="mc-whatsapp">WhatsApp</label>
+              <input id="mc-whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-0000" required />
+            </div>
+            <div class="field">
+              <label for="mc-email">E-mail</label>
+              <input id="mc-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="seu@email.com" required />
+            </div>
+            <div class="form-honeypot" aria-hidden="true"><label for="mc-empresa">Empresa</label><input id="mc-empresa" name="empresa" tabindex="-1" autocomplete="off" /></div>
+            <label class="form-consent"><input id="mc-consentimento" type="checkbox" required />
+              <span>Autorizo o uso destes dados para receber as informações da masterclass e comunicações do IDM PSI, conforme a <a href="/privacidade-eventos" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>.</span></label>
+            <p id="mc-erro" class="form-error" role="alert" aria-live="polite"></p>
+            <button type="submit" class="btn btn-primary form-btn" disabled>Quero participar <span class="arr">&rarr;</span></button>
+          </form>
+          <p class="form-legal">Inscrição gratuita. Ao confirmar, você vai direto para o Grupo VIP no WhatsApp.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="conteudo">
+  <div class="container">
+    <div class="two-col">
+      <div>
+        <div class="eyebrow">Nesta masterclass</div>
+        <h2 class="h2">Uma nova visão sobre o mercado da <em>saúde mental</em></h2>
+        <p class="texto">Vamos despertar uma nova visão sobre o mercado da saúde mental e emocional, trazendo uma perspectiva empreendedora para quem está estudando, se preparando ou começando a atuar na área.</p>
+        <div class="pilares">
+          <div class="pilares-n">5</div>
+          <h3>pilares do sucesso do terapeuta empreendedor</h3>
+          <p>Revelados ao vivo, na masterclass.</p>
+        </div>
+      </div>
+      <div>
+        <div class="itens">
+          <div class="item"><div class="item-n">01</div><div>
+            <h4>O mercado com olhar empreendedor</h4>
+            <p>Como enxergar a saúde mental e emocional não só como vocação, mas como uma carreira com espaço para crescer.</p></div></div>
+          <div class="item"><div class="item-n">02</div><div>
+            <h4>Ir além de aprender a atender</h4>
+            <p>Porque se tornar terapeuta vai muito além da técnica: é também construir uma carreira e conquistar seu espaço.</p></div></div>
+          <div class="item"><div class="item-n">03</div><div>
+            <h4>Viver da profissão que escolheu</h4>
+            <p>Se esse for o seu objetivo, o que muda na prática para transformar a formação em trabalho de verdade.</p></div></div>
+        </div>
+        <div class="novidade">
+          <div class="novidade-badge" aria-hidden="true">!</div>
+          <div><h4>E no final, uma novidade</h4><p>Uma notícia que vamos contar só para quem estiver ao vivo.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="como">
+  <div class="container">
+    <div class="eyebrow">Como funciona</div>
+    <h2 class="h2">Três passos até a sala</h2>
+    <div class="passos">
+      <div class="passo"><div class="passo-n">01</div><h4>Faça sua inscrição</h4><p>Nome, WhatsApp e e-mail. Leva menos de um minuto.</p></div>
+      <div class="passo"><div class="passo-n">02</div><h4>Entre no Grupo VIP</h4><p>Assim que você confirma, o WhatsApp abre direto no grupo da masterclass.</p></div>
+      <div class="passo"><div class="passo-n">03</div><h4>Dia 10/12, às 20h</h4><p>O link da sala no Google Meet chega pelo grupo, junto com as orientações.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section final">
+  <div class="container">
+    <h2>Além do Consultório.<br><em>Mais do que atender, é hora de empreender.</em></h2>
+    <p>Quinta-feira, 10 de dezembro, às 20h · Gratuito e ao vivo</p>
+    <a href="#inscricao" class="btn btn-primary">Garantir minha vaga <span class="arr">&rarr;</span></a>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-inner">
+    <span>© 2026 IDM PSI · Instituto DespertaMente</span>
+    <a href="/privacidade-eventos">Política de Privacidade</a>
+  </div>
+</footer>
+
+<script src="/masterclass.js" defer></script>
+</body>
+</html>
