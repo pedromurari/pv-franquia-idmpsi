@@ -92,6 +92,25 @@
     .fact:last-child { border-right: none; }
     .fact span { display: block; font-size: .66rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); margin-bottom: 4px; }
     .fact strong { font-family: 'Fraunces', serif; font-size: 1.15rem; font-weight: 500; white-space: nowrap; }
+    /* VSL -- mesmo comportamento do player do Divã IDM (idmpsi.com.br/diva):
+       começa mudo em loop; no clique volta pro zero e toca com som até o fim,
+       sem pausar, avançar ou voltar. */
+    .vsl { position: relative; width: 100%; max-width: 600px; margin-bottom: 30px; border-radius: var(--r-lg);
+      overflow: hidden; background: #000; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+    .vsl video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; pointer-events: none; }
+    .vsl-btn { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      border: none; cursor: pointer; background: rgba(0,0,0,.35); font-family: 'Inter', sans-serif; }
+    .vsl-btn[hidden] { display: none; }
+    .vsl-selo { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 18px 24px; border-radius: 16px;
+      background: var(--orange); color: var(--navy); box-shadow: 0 12px 32px rgba(0,0,0,.35); }
+    .vsl-selo small { font-size: .72rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+    .vsl-selo b { font-size: 1rem; font-weight: 700; }
+    .vsl-selo svg { width: 40px; height: 40px; }
+    /* No fim, o quadro final do vídeo (data + "Grupo VIP pelo botão abaixo") continua visível:
+       o "assistir de novo" é só um botão pequeno no canto. */
+    .vsl-fim { inset: auto 12px auto auto; top: 12px; padding: 8px 14px; border-radius: 999px; gap: 6px;
+      background: rgba(0,9,28,.72); border: 1px solid var(--line); color: var(--white); font-size: .78rem; font-weight: 600; }
+    .vsl-fim:hover { border-color: var(--orange); }
     .countdown { margin-top: 18px; font-size: .82rem; color: var(--orange); font-weight: 600; min-height: 1.3em; }
 
     .hero-right { display: flex; align-items: center; justify-content: center; padding: 80px 0 80px 56px; border-left: 1px solid var(--line-2); }
@@ -192,6 +211,11 @@
       .fact:nth-child(2) { border-right: none; }
       .fact:last-child { grid-column: 1 / -1; border-bottom: none; }
       .form-card { padding: 28px 20px; }
+      .vsl { margin-bottom: 24px; }
+      .vsl-selo { padding: 12px 18px; gap: 5px; }
+      .vsl-selo svg { width: 28px; height: 28px; }
+      .vsl-selo small { font-size: .62rem; }
+      .vsl-selo b { font-size: .88rem; }
       .brand-rule, .brand img { display: none; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .spinner { animation: none; } }
@@ -233,6 +257,21 @@
         <div class="eyebrow">Masterclass gratuita · ao vivo</div>
         <h1>Além do <em>Consultório</em></h1>
         <p class="tagline">Mais do que atender, é hora de empreender.</p>
+        <div class="vsl" id="vsl" oncontextmenu="return false">
+          <video id="vsl-video"
+            src="https://pub-da74b2ec5ddf4847a6f20dec2e542925.r2.dev/site/franquia/masterclass-alem-do-consultorio.mp4"
+            poster="https://pub-da74b2ec5ddf4847a6f20dec2e542925.r2.dev/site/franquia/masterclass-alem-do-consultorio.jpg"
+            autoplay muted loop playsinline preload="auto" disablepictureinpicture
+            controlslist="nodownload noplaybackrate noremoteplayback nofullscreen"></video>
+          <button type="button" class="vsl-btn" id="vsl-som" aria-label="Assistir com som">
+            <span class="vsl-selo">
+              <small>O seu vídeo já começou</small>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m23 9-6 6"/><path d="m17 9 6 6"/></svg>
+              <b>Clique para ouvir</b>
+            </span>
+          </button>
+          <button type="button" class="vsl-btn vsl-fim" id="vsl-denovo" hidden>&#8635; Assistir de novo</button>
+        </div>
         <p class="lead">Você está estudando e se preparando para atuar na <strong>saúde mental e emocional</strong>. Mas já parou para pensar no <strong>que vem depois da formação?</strong></p>
         <div class="event-facts">
           <div class="fact"><span>Quando</span><strong>Qui, 10 de dezembro</strong></div>
@@ -333,6 +372,38 @@
   </div>
 </footer>
 
+<script>
+  // Player da VSL: sem pausar, avançar nem voltar (mesma regra do PlayerVSL do site).
+  (function () {
+    var v = document.getElementById('vsl-video');
+    var btnSom = document.getElementById('vsl-som');
+    var btnDeNovo = document.getElementById('vsl-denovo');
+    if (!v) return;
+    var comSom = false;
+    v.muted = true;
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
+
+    function ativarSom() {
+      v.loop = false;
+      v.currentTime = 0;
+      v.muted = false;
+      comSom = true;
+      btnSom.hidden = true;
+      btnDeNovo.hidden = true;
+      var q = v.play(); if (q && q.catch) q.catch(function () {});
+    }
+    function retomar() {
+      if (comSom && !v.ended && v.paused && document.visibilityState === 'visible') {
+        var r = v.play(); if (r && r.catch) r.catch(function () {});
+      }
+    }
+    btnSom.addEventListener('click', ativarSom);
+    btnDeNovo.addEventListener('click', ativarSom);
+    v.addEventListener('pause', retomar);
+    v.addEventListener('ended', function () { if (comSom) btnDeNovo.hidden = false; });
+    document.addEventListener('visibilitychange', retomar);
+  })();
+</script>
 <script src="/masterclass.js" defer></script>
 </body>
 </html>
