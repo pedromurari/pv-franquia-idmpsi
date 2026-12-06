@@ -164,7 +164,11 @@
       // recebe o grupo, mas não dispara conversão -- o servidor também não.
       if (corpo.nova) {
         try {
-          window.fbq?.('track', 'CompleteRegistration', { content_name: NOME_CONTEUDO }, { eventID: eventId });
+          // Evento `Lead`, por decisao do Pedro em 05/12: e o evento que ele usa
+          // como padrao de conversao em todas as campanhas. `content_name` fica
+          // preenchido pra dar pra separar lead de masterclass de lead de franquia
+          // no relatorio, ja que agora os dois usam o mesmo nome de evento.
+          window.fbq?.('track', 'Lead', { content_name: NOME_CONTEUDO }, { eventID: eventId });
         } catch { /* pixel bloqueado -- o servidor já registrou pela Conversions API */ }
       }
       mostrarSucesso(corpo.grupoUrl, corpo.nova);
